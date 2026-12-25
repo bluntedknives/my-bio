@@ -107,7 +107,7 @@ body {
 .profile-row {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   block-size: 42px;
   padding-inline: 8px;
   border-radius: 8px;
@@ -598,11 +598,10 @@ body {
 }
 
 .avatar-decoration {
-  /* mirage_nightshade: band reaches 91.7/288 inward, hole centre sits 2.3px left and 0.6px low */
-  --deco-ratio: 1.75;
+  --deco-ratio: 1.35;
   position: absolute;
-  top: calc(var(--avatar-size, 32px) * (1 - var(--deco-ratio)) / 2 - 0.12px);
-  left: calc(var(--avatar-size, 32px) * (1 - var(--deco-ratio)) / 2 + 0.45px);
+  top: calc(var(--avatar-size, 32px) * (1 - var(--deco-ratio)) / 2);
+  left: calc(var(--avatar-size, 32px) * (1 - var(--deco-ratio)) / 2);
   width: calc(var(--avatar-size, 32px) * var(--deco-ratio));
   height: calc(var(--avatar-size, 32px) * var(--deco-ratio));
   z-index: 2;
@@ -620,8 +619,8 @@ body {
 }
 
 @keyframes decoFloat {
-  0%, 100% { transform: translateY(0) rotate(-1.3deg) scale(1); }
-  50% { transform: translateY(-.7px) rotate(1.3deg) scale(1.015); }
+  0%, 100% { transform: rotate(-1deg) translateY(0); }
+  50% { transform: rotate(1deg) translateY(-.4px); }
 }
 
 @keyframes decoGlow {
