@@ -607,6 +607,7 @@ body {
   z-index: 2;
   pointer-events: none;
   object-fit: contain;
+  max-width: none;
 }
 
 .avatar-wrap { --avatar-size: 32px; }
