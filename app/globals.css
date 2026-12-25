@@ -107,7 +107,7 @@ body {
 .profile-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   block-size: 42px;
   padding-inline: 8px;
   border-radius: 8px;
@@ -547,7 +547,7 @@ body {
 .hero-link:hover svg { transform: translateY(-1px); }
 
 /* discord presence chrome */
-.profile-row { position: relative; isolation: isolate; overflow: clip; --accent: 176 168 226; }
+.profile-row { position: relative; isolation: isolate; --accent: 176 168 226; }
 
 .profile-nameplate {
   position: absolute;
@@ -598,11 +598,11 @@ body {
 }
 
 .avatar-decoration {
-  /* hole of the mirage frame is ~0.70 of the square, and sits ~3% low */
-  --deco-ratio: 1.5;
+  /* mirage_nightshade: band reaches 91.7/288 inward, hole centre sits 2.3px left and 0.6px low */
+  --deco-ratio: 1.75;
   position: absolute;
-  top: calc(var(--avatar-size, 32px) * (1 - var(--deco-ratio)) / 2 - 1.6px);
-  left: calc(var(--avatar-size, 32px) * (1 - var(--deco-ratio)) / 2 + 0.3px);
+  top: calc(var(--avatar-size, 32px) * (1 - var(--deco-ratio)) / 2 - 0.12px);
+  left: calc(var(--avatar-size, 32px) * (1 - var(--deco-ratio)) / 2 + 0.45px);
   width: calc(var(--avatar-size, 32px) * var(--deco-ratio));
   height: calc(var(--avatar-size, 32px) * var(--deco-ratio));
   z-index: 2;
