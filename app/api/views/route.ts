@@ -1,33 +1,27 @@
-import { getMongoClient } from "../../../lib/mongodb";
 import { NextResponse } from "next/server";
+import { getMongoClient } from "../../../lib/mongodb";
 
+/** Without a database the counter simply hides itself. */
 export async function GET() {
+  if (!process.env.MONGODB_URI) return NextResponse.json({ views: null });
+
   try {
     const client = await getMongoClient();
     const db = client.db(process.env.MONGODB_DB || "bio");
-    const collection = db.collection("stats");
+    const document = await db
+      .collection("stats")
+      .findOneAndUpdate(
+        { id: "site-stats" },
+        {
+          $inc: { views: 1 },
+          $set: { updatedAt: new Date() },
+          $setOnInsert: { createdAt: new Date() },
+        },
+        { upsert: true, returnDocument: "after" },
+      );
 
-    const document = await collection.findOneAndUpdate(
-      { id: "site-stats" },
-      {
-        $inc: { views: 1 },
-        $set: { updatedAt: new Date() },
-        $setOnInsert: { createdAt: new Date() },
-      },
-      { upsert: true, returnDocument: "after" }
-    );
-
-    const views = document?.views ?? 0;
-
-    return NextResponse.json({ views });
-  } catch (error) {
-    console.error("Database error:", error);
-    return NextResponse.json(
-      {
-        views: 0,
-        error: "Unable to load views counter.",
-      },
-      { status: 500 }
-    );
+    return NextResponse.json({ views: document?.views ?? 0 });
+  } catch {
+    return NextResponse.json({ views: null });
   }
 }

@@ -58,3 +58,19 @@ stalls on large pushes (the music blobs are ~170 MB); HTTPS finishes in seconds.
 `/workspace/serve-my-bio.sh` is a restart-on-exit wrapper that runs `npm run dev -- --port 12000`
 and is relaunched by an idempotent guard appended to `~/.bashrc`. Logs: `/tmp/my-bio-server.log`.
 The server is reachable on port 12000 (work-1 host).
+
+## UI (cosmin.gg-derived shell)
+
+The site is a single column inside a framed shell, copied from measured values on cosmin.gg:
+
+- `body` is `#17130f`; `.frame-outer` pads 12px; `.frame-inner` is `#0a0a0a`, radius 24px, inset 1px hairline.
+- `.panel` is max 520px, padding 24/24/40, gap 28. `.hero` children cap at 400px, bio 14px `#8a8a93`, links row 14px with 10px gaps.
+- `.island` nav is pinned top-centre: 44px tall, `0 0 18px 18px`, action pills 32px / radius 999 / 13px 500.
+- Tokens: `--fg #ededed`, `--muted #8a8a93`, `--line #ffffff14`, hover in 70ms out 220ms, ease `cubic-bezier(.2,0,0,1)`.
+- Backdrop is the current track artwork (`.bg-art`, driven by `--artwork`) at blur 3px, brightness .42, behind a scrim and grain layer.
+- Work cards use a 16:9 screenshot plus a tinted footer (`--pj-accent`); the detail view mirrors cosmin's project page: back pill, hero shot, logo/title/visit, stats strip, stack chips, sections, feature grid.
+
+## Presence and audio
+
+- `lib/lanyard.ts` polls `/api/lanyard?user=<id>` every 20s. Lanyard resolves **numeric IDs only**; a username returns `user_not_monitored`, and the user must also be in the Lanyard Discord for presence to exist.
+- `components/Player.tsx` is mounted once at panel level so audio survives tab switches. It arms on the first pointerdown/keydown, then hls.js drives playback through the `/api/sc/*` proxy. A 5-bar analyser reading sits next to the artwork; `createMediaElementSource` is created lazily on first play.
